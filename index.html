@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 단어장</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>나의 단어장</h1>
+  <nav>
+    <button data-view="list">단어 목록</button>
+    <button data-view="add">단어 추가</button>
+    <button data-view="test">시험</button>
+  </nav>
+</header>
+<main>
+  <p id="warning" role="alert" hidden></p>
+
+  <section id="list">
+    <input id="search" type="search" placeholder="영어 또는 한글 뜻 검색" aria-label="단어 검색">
+    <p id="count" class="sub"></p>
+    <p class="sub">오른쪽으로 밀면 즐겨찾기, 왼쪽으로 밀면 삭제</p>
+    <ul id="words" class="words"></ul>
+  </section>
+
+  <section id="add" hidden>
+    <form id="addForm" class="card" autocomplete="off">
+      <label>영어 단어 <input id="en" lang="en" autocapitalize="off"></label>
+      <label>한글 뜻 <input id="ko"></label>
+      <button class="primary">추가</button>
+      <p id="addMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="test" hidden>
+    <div id="setup">
+      <div class="bar">
+        <button id="all">전체 선택</button>
+        <button id="none">전체 해제</button>
+        <span id="picked"></span>
+      </div>
+      <ul id="pickList" class="words"></ul>
+      <button id="start" class="primary wide">시험 시작</button>
+      <button id="favStart" class="wide"></button>
+    </div>
+    <div id="quiz" class="card" hidden>
+      <p id="progress" class="sub"></p>
+      <h2 id="question" lang="en"></h2>
+      <p id="notice" class="sub"></p>
+      <div id="choices"></div>
+      <div id="feedback" role="status" hidden>
+        <strong id="verdict"></strong>
+        <p id="quizMemo" class="memo"></p>
+      </div>
+      <button id="check" class="primary wide">정답 확인</button>
+      <button id="next" class="primary wide" hidden></button>
+      <button id="quit" class="wide">시험 그만두기</button>
+    </div>
+    <div id="result" class="card" hidden>
+      <h2>시험 결과</h2>
+      <p id="score"></p>
+      <button id="retry" class="primary wide">다시 시험 보기</button>
+      <button id="reselect" class="wide">범위 다시 선택</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="detail">
+  <h2 id="dWord" lang="en"></h2>
+  <p id="dMeaning"></p>
+  <label>메모
+    <textarea id="dMemo" rows="10" placeholder="품사별 의미, 문맥에 따른 차이, 파생어, 숙어, 예문"></textarea>
+  </label>
+  <p id="dMsg" role="status"></p>
+  <div class="bar">
+    <button id="save" class="primary">저장</button>
+    <button id="close">닫기</button>
+    <button id="remove" class="danger">단어 삭제</button>
+  </div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
